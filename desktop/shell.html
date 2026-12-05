@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>OMARVIO BROWSER Desktop</title>
+  <style>
+    :root {
+      --bg: #070b16;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --chrome: #0f172a;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --surface: #1e293b;
+      --tab-bg: #1e293b;
+      --tab-active-bg: #082f49;
+      --input-bg: #020617;
+      --input-text: #ffffff;
+      --home-grad: radial-gradient(circle at top, #0c1a38 0%, #070b16 65%);
+      --card-bg: #111827;
+      --modal-bg: #0b1222;
+      --accent: #38bdf8;
+    }
+    :root[data-theme="oled"] {
+      --bg: #000000;
+      --chrome: #050505;
+      --border: #18181b;
+      --border-strong: #27272a;
+      --surface: #111111;
+      --tab-bg: #111111;
+      --tab-active-bg: #082f49;
+      --input-bg: #000000;
+      --home-grad: radial-gradient(circle at top, #050b18 0%, #000000 65%);
+      --card-bg: #09090b;
+      --modal-bg: #050505;
+    }
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --chrome: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --surface: #f1f5f9;
+      --tab-bg: #f1f5f9;
+      --tab-active-bg: #e0f2fe;
+      --input-bg: #f8fafc;
+      --input-text: #0f172a;
+      --home-grad: radial-gradient(circle at top, #e0f2fe 0%, #f8fafc 65%);
+      --card-bg: #ffffff;
+      --modal-bg: #ffffff;
+      --accent: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning .chrome,
+    html.theme-transitioning .home,
+    html.theme-transitioning .tab,
+    html.theme-transitioning .btn,
+    html.theme-transitioning .url-input,
+    html.theme-transitioning .shortcut,
+    html.theme-transitioning .footer-link,
+    html.theme-transitioning .modal-card,
+    html.theme-transitioning .modal-section,
+    html.theme-transitioning .ai-card,
+    html.theme-transitioning .suggest-box {
+      transition: background-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+                  background 280ms cubic-bezier(0.4, 0, 0.2, 1),
+                  color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body { background: var(--bg); color: var(--text); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+    .chrome { background: var(--chrome); border-bottom: 1px solid var(--border); height: 92px; padding: 6px 12px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; overflow: hidden; }
+    .update-banner { display: none; height: 40px; padding: 0 14px; background: #064e3b; border-bottom: 1px solid #10b981; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #ecfdf5; flex-shrink: 0; }
+    .update-banner.visible { display: flex; }
+    .update-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-update { border: none; background: #34d399; color: #022c22; font-weight: 800; font-size: 11.5px; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+    .btn-dismiss { border: 1px solid rgba(167,243,208,0.35); background: transparent; color: #a7f3d0; font-size: 12px; padding: 3px 8px; border-radius: 7px; cursor: pointer; }
+    .tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; height: 32px; }
+    .tab { background: var(--tab-bg); border: 1px solid var(--border-strong); color: var(--text); border-radius: 10px; padding: 4px 10px; font-size: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; max-width: 190px; }
+    .tab.active { background: var(--tab-active-bg); border-color: var(--accent); color: var(--text); font-weight: 600; }
+    .tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tab-close { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1; }
+    .tab-close:hover { color: #fb7185; }
+    .btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.on { background: #064e3b; border-color: #10b981; color: #a7f3d0; }
+    .omnibox-row { display: flex; align-items: center; gap: 6px; height: 42px; min-width: 0; overflow: hidden; }
+    .omnibox-wrap { position: relative; flex: 1; min-width: 140px; display: flex; }
+    @media (max-width: 980px) {
+      .chrome { padding: 6px 8px; }
+      .omnibox-row { gap: 4px; }
+      .btn { padding: 4px 7px; font-size: 11px; }
+    }
+    .url-input { flex: 1; width: 100%; height: 36px; border-radius: 18px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--input-text); padding: 0 14px; font-size: 13px; outline: none; }
+    .url-input:focus { border-color: var(--accent); }
+    .home { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: var(--home-grad); overflow-y: auto; }
+    .brand { font-size: 32px; font-weight: 900; color: var(--accent); letter-spacing: -0.02em; }
+    .tagline { font-size: 13px; color: var(--muted); margin: 6px 0 22px; }
+    .hero-search-wrap { position: relative; width: 100%; max-width: 580px; }
+    .hero-search { width: 100%; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border-strong); border-radius: 28px; padding: 6px 8px 6px 10px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.2); }
+    .hero-engine-logo { width: 28px; height: 28px; border-radius: 9999px; background: #fff; object-fit: contain; border: 1px solid #cbd5e1; flex-shrink: 0; }
+    .hero-search select { border: none; background: #e0f2fe; color: #0284c7; font-weight: 700; border-radius: 16px; padding: 6px 10px; font-size: 12px; outline: none; cursor: pointer; }
+    .hero-search input { flex: 1; border: none; outline: none; font-size: 14px; color: #0f172a; min-width: 80px; }
+    .hero-search button { border: none; background: #2563eb; color: #fff; font-weight: 700; border-radius: 22px; padding: 8px 18px; cursor: pointer; }
+    .suggest-box { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--chrome); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35); overflow: hidden; z-index: 60; text-align: left; max-height: 310px; overflow-y: auto; }
+    .suggest-box.open { display: block; }
+    .suggest-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border: none; border-bottom: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; text-align: left; font-size: 13px; }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover, .suggest-item.active { background: var(--surface); }
+    .suggest-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .shortcuts { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 660px; }
+    .shortcut { min-width: 96px; padding: 10px 10px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--border); cursor: pointer; font-size: 12px; color: var(--text); }
+    .shortcut:hover { border-color: var(--accent); }
+    .global-footer { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; font-size: 12px; color: var(--muted); }
+    .footer-link { border: 1px solid var(--border); background: var(--chrome); color: var(--accent); border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .footer-link:hover { border-color: var(--accent); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 740px; max-height: 84vh; overflow-y: auto; background: var(--modal-bg); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: left; color: var(--text); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+    .modal-head h2 { font-size: 16px; color: var(--accent); }
+    .modal-section { background: var(--chrome); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.6; color: var(--text); }
+    .modal-section h3 { font-size: 13px; color: #10b981; margin-bottom: 6px; }
+    .ai-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 8px; }
+    .ai-card { border: 1px solid var(--border); background: var(--card-bg); border-radius: 11px; padding: 10px; cursor: pointer; text-align: left; color: var(--text); }
+    .ai-card:hover { border-color: var(--accent); background: var(--surface); }
+    .ai-card .name { font-weight: 700; font-size: 12.5px; color: var(--accent); }
+    .ai-card .sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <div class="tabs" id="tabsBar"></div>
+    <div class="omnibox-row">
+      <button class="btn" id="btnBack" title="Back">←</button>
+      <button class="btn" id="btnForward" title="Forward">→</button>
+      <button class="btn" id="btnReload" title="Reload">↻</button>
+      <button class="btn" id="btnHome" title="Home">⌂</button>
+      <div class="omnibox-wrap">
+        <input class="url-input" id="urlInput" autocomplete="off" placeholder="Search with OMARVIO Search or enter web address..." />
+        <div class="suggest-box" id="omniSuggestBox"></div>
+      </div>
+      <button class="btn" id="btnListen" title="Listen to Article (SpeechSynthesis)">🔊 Listen</button>
+      <button class="btn" id="btnListenSpeed" style="display:none;" title="Speech Speed">1.0x</button>
+      <button class="btn" id="btnListenStop" style="display:none;border-color:#e11d48;color:#fda4af;" title="Stop Listening">⏹</button>
+      <button class="btn" id="btnShareUrl" title="Share / Copy Page URL">🔗 Share</button>
+      <button class="btn" id="btnWorldAi" title="All World AI &amp; Local AI">🤖 World AI</button>
+      <button class="btn on" id="btnShields">🛡️ Shields</button>
+      <button class="btn" id="btnThemeMode" title="Switch Theme (Light / Dark / OLED)">🌙 Dark</button>
+      <button class="btn" id="btnEnergy">⚡ Eco</button>
+      <button class="btn" id="btnPolicies" title="User Guide, Privacy &amp; Terms">📘 Guide</button>
+    </div>
+  </div>
+
+  <!-- Auto-dismissing Windows & Linux Update Notification Bar -->
+  <div class="update-banner" id="updateBanner">
+    <span id="updateBannerText">নতুন ডেস্কটপ আপডেট পাওয়া গেছে!</span>
+    <div class="update-actions">
+      <button class="btn-update" id="btnDownloadUpdate">⬇️ আপডেট ডাউনলোড</button>
+      <button class="btn-dismiss" id="btnDismissUpdate" title="Dismiss">✕</button>
+    </div>
+  </div>
+
+  <div class="home" id="homeArea">
+    <div class="brand">OMARVIO BROWSER</div>
+    <p class="tagline" style="color:#6ee7b7;font-weight:700;">100% Ad &amp; Tracker Free · “My Phone, My Data – Why Surrender It To Others!”</p>
+    <div class="hero-search-wrap">
+      <div class="hero-search">
+        <img class="hero-engine-logo" id="heroEngineLogo" src="./omarvio-search-logo.png" alt="OMARVIO Search" />
+        <select id="engineSelect">
+          <option value="https://omarvio-browser.pages.dev/?desktopShell=1&smartSearch=">OMARVIO Search (Smart)</option>
+          <option value="https://www.google.com/search?q=">Google</option>
+          <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+          <option value="https://search.brave.com/search?q=">Brave</option>
+          <option value="https://www.bing.com/search?q=">Bing</option>
+        </select>
+        <input id="heroInput" autocomplete="off" placeholder="Private global search or website URL..." />
+        <button id="heroGo">Search</button>
+      </div>
+      <div class="suggest-box" id="heroSuggestBox"></div>
+    </div>
+    <div class="shortcuts">
+      <div class="shortcut" data-url="https://www.google.com">Google</div>
+      <div class="shortcut" data-url="https://www.youtube.com">YouTube</div>
+      <div class="shortcut" data-url="https://www.facebook.com">Facebook</div>
+      <div class="shortcut" data-url="https://en.wikipedia.org">Wikipedia</div>
+      <div class="shortcut" data-url="https://chatgpt.com/">ChatGPT</div>
+      <div class="shortcut" data-url="https://gemini.google.com/app">Gemini</div>
+      <div class="shortcut" data-url="https://duck.ai/">Duck.ai</div>
+      <div class="shortcut" data-url="https://omarvio-browser.pages.dev/?desktopShell=1">Full Web Hub</div>
+    </div>
+
+    <div class="global-footer">
+      <button class="footer-link" id="openAiHubBtn">🤖 All World AI &amp; Local AI (12+)</button>
+      <button class="footer-link" id="openGuideBtn">📘 User Guide &amp; Benefits</button>
+      <button class="footer-link" id="openPrivacyBtn">🛡️ Data Protection Policy</button>
+      <button class="footer-link" id="openTermsBtn">📜 Terms &amp; Conditions</button>
+    </div>
+  </div>
+
+  <!-- World AI & Local AI Modal -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-label="World AI Directory and Local AI">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🤖 OMARVIO World AI Directory &amp; Local AI</h2>
+        <button class="btn" id="closeAiModal">Close ✕</button>
+      </div>
+      <div class="modal-section">
+        <h3>Local Offline AI (Ollama on PC — 100% Private)</h3>
+        <p id="ollamaStatusText">Checking local Ollama (127.0.0.1:11434)...</p>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input id="localAiPrompt" style="flex:1;background:#020617;border:1px solid #334155;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;" placeholder="Ask local Ollama or Wiki AI privately..." />
+          <button class="btn on" id="runLocalAiBtn">Ask Local AI</button>
+        </div>
+        <pre id="localAiOutput" style="display:none;margin-top:8px;background:#020617;border:1px solid #1e293b;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:12px;color:#e2e8f0;max-height:180px;overflow-y:auto;"></pre>
+      </div>
+      <div class="modal-section">
+        <h3>Top World AI Platforms — Open Directly in Clean Chromium Tabs (12 Engines)</h3>
+        <div class="ai-grid" id="worldAiGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policies & Guidelines Modal -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-label="Global User Guide, Data Protection &amp; Terms">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>OMARVIO BROWSER · Global User Guide, Data Protection &amp; Terms</h2>
+        <button class="btn" id="closePolicyModal">Close ✕</button>
+      </div>
+      <div class="modal-section">
+        <h3>1. Worldwide Simple Guide &amp; Benefits</h3>
+        <p>• <strong>My Phone, My Data – Why Surrender It To Others!</strong> Zero account required, built-in Ad &amp; Tracker Shields, OMARVIO Search (Smart) with live suggestions, World AI Directory, Audio Reading, and auto-updating Windows/Linux/Android builds.</p>
+      </div>
+      <div class="modal-section">
+        <h3>2. Strong Data Protection Policy</h3>
+        <p>• <strong>Zero-Telemetry Architecture:</strong> OMARVIO GLOBAL LTD. collects zero browsing history, zero search logs, and zero telemetry worldwide. All tabs, history, and settings stay strictly on your device.</p>
+      </div>
+      <div class="modal-section">
+        <h3>3. Company Verification, Official Stores &amp; Helpline</h3>
+        <p>• <strong>OMARVIO GLOBAL LTD.</strong> · Store: <strong>OMARVIO App Store</strong> · Developer: <strong>0MR OMAR</strong> (OID: 01 · ODR: 025-80 · OMA: 01)</p>
+        <p>• Email: <strong>omarvio.official@gmail.com</strong> · Telegram: <strong>@omarvio_app</strong> · Web: <strong>omarvio.cc.cc</strong></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="footer-link" data-url="https://omarvio-browser.pages.dev/guide.html">Open Online Guide</button>
+        <button class="footer-link" data-url="https://omarvio-browser.pages.dev/privacy.html">Open Privacy Policy</button>
+        <button class="footer-link" data-url="https://omarvio-browser.pages.dev/terms.html">Open Terms</button>
+        <button class="footer-link" data-url="https://omarvio-app.pages.dev">OMARVIO App Store</button>
+        <button class="footer-link" data-url="https://com-omarvio-hybridstore.pages.dev/">Hybrid Store</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const api = window.OmarvioDesktop;
+    const tabsBar = document.getElementById('tabsBar');
+    const urlInput = document.getElementById('urlInput');
+    const heroInput = document.getElementById('heroInput');
+    const engineSelect = document.getElementById('engineSelect');
+    const homeArea = document.getElementById('homeArea');
+    const btnBack = document.getElementById('btnBack');
+    const btnForward = document.getElementById('btnForward');
+    const btnShields = document.getElementById('btnShields');
+    const btnThemeMode = document.getElementById('btnThemeMode');
+    const btnEnergy = document.getElementById('btnEnergy');
+    const policyModal = document.getElementById('policyModal');
+    const aiModal = document.getElementById('aiModal');
+    const updateBanner = document.getElementById('updateBanner');
+    const updateBannerText = document.getElementById('updateBannerText');
+    let activeUpdateDownloadUrl = '';
+    let currentShellTheme = 'dark';
+
+    const WORLD_AIS = [
+      { name: 'ChatGPT', sub: 'OpenAI · Web & Search', url: 'https://chatgpt.com/' },
+      { name: 'Google Gemini', sub: 'Google · Multimodal', url: 'https://gemini.google.com/app' },
+      { name: 'Duck.ai', sub: 'DuckDuckGo · Private Multi-AI', url: 'https://duck.ai/' },
+      { name: 'Claude', sub: 'Anthropic · Coding & Writing', url: 'https://claude.ai/new' },
+      { name: 'DeepSeek', sub: 'R1 & V3 Open Reasoning', url: 'https://chat.deepseek.com/' },
+      { name: 'Grok', sub: 'xAI · Real-Time Web', url: 'https://grok.com/' },
+      { name: 'Perplexity', sub: 'Live Citation Search AI', url: 'https://www.perplexity.ai/' },
+      { name: 'Microsoft Copilot', sub: 'Bing Powered AI', url: 'https://copilot.microsoft.com/' },
+      { name: 'Meta AI', sub: 'Meta Llama Assistant', url: 'https://www.meta.ai/' },
+      { name: 'Mistral Le Chat', sub: 'EU Privacy Open AI', url: 'https://chat.mistral.ai/chat' },
+      { name: 'Qwen Chat', sub: 'Alibaba Qwen 2.5 / QwQ', url: 'https://chat.qwen.ai/' },
+      { name: 'HuggingChat', sub: 'Free Open-Source Models', url: 'https://huggingface.co/chat/' },
+    ];
+
+    const worldAiGrid = document.getElementById('worldAiGrid');
+    WORLD_AIS.forEach((ai) => {
+      const card = document.createElement('button');
+      card.className = 'ai-card';
+      card.innerHTML = `<div class="name">${ai.name}</div><div class="sub">${ai.sub}</div>`;
+      card.onclick = () => {
+        closeAiModal();
+        api.navigate(ai.url, engineSelect.value);
+      };
+      worldAiGrid.appendChild(card);
+    });
+
+    function openPolicies() {
+      aiModal.classList.remove('open');
+      policyModal.classList.add('open');
+      if (api.setChromeExpanded) api.setChromeExpanded(true);
+    }
+    function closePolicies() {
+      policyModal.classList.remove('open');
+      if (api.setChromeExpanded) api.setChromeExpanded(false);
+    }
+    function openAiModal() {
+      policyModal.classList.remove('open');
+      aiModal.classList.add('open');
+      if (api.setChromeExpanded) api.setChromeExpanded(true);
+      probeLocalOllama();
+    }
+    function closeAiModal() {
+      aiModal.classList.remove('open');
+      if (api.setChromeExpanded) api.setChromeExpanded(false);
+    }
+
+    let detectedOllamaModel = '';
+    async function probeLocalOllama() {
+      const st = document.getElementById('ollamaStatusText');
+      try {
+        const res = await fetch('http://127.0.0.1:11434/api/tags');
+        if (res.ok) {
+          const d = await res.json();
+          const models = (d?.models || []).map((m) => m.name).filter(Boolean);
+          if (models.length > 0) {
+            detectedOllamaModel = models[0];
+            st.textContent = `● Ollama সংযুক্ত (${models.join(', ')}) — ১০০% অফলাইনে চলবে`;
+            st.style.color = '#34d399';
+            return;
+          }
+        }
+      } catch (_) {}
+      st.textContent = '○ লোকাল Ollama পাওয়া যায়নি (PC-তে Ollama চালালে অফলাইন AI অটো যুক্ত হবে, অথবা নিচের যেকোনো World AI খুলুন)';
+      st.style.color = '#94a3b8';
+    }
+
+    document.getElementById('runLocalAiBtn').onclick = async () => {
+      const q = document.getElementById('localAiPrompt').value.trim();
+      const out = document.getElementById('localAiOutput');
+      if (!q) return;
+      out.style.display = 'block';
+      out.textContent = 'লোকাল AI চিন্তা করছে...';
+      if (detectedOllamaModel) {
+        try {
+          const r = await fetch('http://127.0.0.1:11434/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: detectedOllamaModel, stream: false, messages: [{ role: 'user', content: q }] }),
+          });
+          if (r.ok) {
+            const data = await r.json();
+            out.textContent = data?.message?.content || data?.response || 'উত্তর পাওয়া যায়নি';
+            return;
+          }
+        } catch (_) {}
+      }
+      try {
+        const dRes = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(q)}&format=json&no_html=1&skip_disambig=1`);
+        if (dRes.ok) {
+          const dd = await dRes.json();
+          if (dd?.AbstractText) {
+            out.textContent = `${dd.AbstractText}\n\nSource: ${dd.AbstractURL || 'DuckDuckGo'}`;
+            return;
+          }
+        }
+      } catch (_) {}
+      out.textContent = 'সরাসরি উত্তর আনতে Ollama চালু করুন অথবা নিচের ChatGPT / Gemini / Duck.ai / Perplexity বাটনে ক্লিক করুন।';
+    };
+
+    document.getElementById('btnPolicies').onclick = openPolicies;
+    document.getElementById('openGuideBtn').onclick = openPolicies;
+    document.getElementById('openPrivacyBtn').onclick = openPolicies;
+    document.getElementById('openTermsBtn').onclick = openPolicies;
+    document.getElementById('closePolicyModal').onclick = closePolicies;
+    document.getElementById('btnWorldAi').onclick = openAiModal;
+    document.getElementById('openAiHubBtn').onclick = openAiModal;
+    document.getElementById('closeAiModal').onclick = closeAiModal;
+
+    policyModal.onclick = (e) => { if (e.target === policyModal) closePolicies(); };
+    aiModal.onclick = (e) => { if (e.target === aiModal) closeAiModal(); };
+
+    policyModal.querySelectorAll('[data-url]').forEach((el) => {
+      el.onclick = () => {
+        closePolicies();
+        api.navigate(el.getAttribute('data-url'), engineSelect.value);
+      };
+    });
+
+    document.getElementById('btnDownloadUpdate').onclick = () => {
+      if (api.downloadUpdate) api.downloadUpdate(activeUpdateDownloadUrl);
+    };
+    document.getElementById('btnDismissUpdate').onclick = () => {
+      if (api.dismissUpdate) api.dismissUpdate();
+    };
+
+    let shellThemeTransitionTimer = null;
+    function triggerShellThemeTransition(energySaverOn) {
+      if (energySaverOn) return;
+      document.documentElement.classList.add('theme-transitioning');
+      if (shellThemeTransitionTimer) clearTimeout(shellThemeTransitionTimer);
+      shellThemeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+        shellThemeTransitionTimer = null;
+      }, 320);
+    }
+
+    function render(state) {
+      const nextTheme = state.themeMode || 'dark';
+      if (currentShellTheme && currentShellTheme !== nextTheme) {
+        triggerShellThemeTransition(Boolean(state.energySaverEnabled));
+      }
+      currentShellTheme = nextTheme;
+      document.documentElement.setAttribute('data-theme', currentShellTheme);
+      btnThemeMode.textContent = currentShellTheme === 'light' ? '☀️ Light' : currentShellTheme === 'oled' ? '⚫ OLED' : '🌙 Dark';
+      homeArea.style.display = state.activeUrl ? 'none' : 'flex';
+      if (document.activeElement !== urlInput) urlInput.value = state.activeUrl || '';
+      btnBack.disabled = !state.canGoBack;
+      btnBack.style.opacity = state.canGoBack ? '1' : '0.4';
+      btnForward.disabled = !state.canGoForward;
+      btnForward.style.opacity = state.canGoForward ? '1' : '0.4';
+      btnShields.textContent = state.adBlockEnabled ? `🛡️ ${state.blockedCount}` : '🛡️ Off';
+      btnShields.className = state.adBlockEnabled ? 'btn on' : 'btn';
+      btnEnergy.className = state.energySaverEnabled ? 'btn on' : 'btn';
+
+      if (state.desktopUpdate && state.desktopUpdate.version) {
+        activeUpdateDownloadUrl = state.desktopUpdate.downloadUrl || '';
+        updateBannerText.textContent = `নতুন ডেস্কটপ আপডেট পাওয়া গেছে (v${state.desktopUpdate.version}) · আপনি বর্তমান: v${state.currentDesktopVersion}`;
+        updateBanner.classList.add('visible');
+      } else {
+        activeUpdateDownloadUrl = '';
+        updateBanner.classList.remove('visible');
+      }
+
+      tabsBar.innerHTML = '';
+      state.tabs.forEach((t) => {
+        const el = document.createElement('div');
+        el.className = 'tab' + (t.id === state.activeTabId ? ' active' : '');
+        const span = document.createElement('span');
+        span.className = 'tab-title';
+        span.textContent = (t.isSleeping ? '💤 ' : '') + (t.title || 'New Tab');
+        const close = document.createElement('button');
+        close.className = 'tab-close';
+        close.textContent = '×';
+        close.onclick = (e) => { e.stopPropagation(); api.closeTab(t.id); };
+        el.onclick = () => api.switchTab(t.id);
+        el.append(span, close);
+        tabsBar.appendChild(el);
+      });
+      const add = document.createElement('button');
+      add.className = 'btn';
+      add.textContent = '+ New Tab';
+      add.onclick = () => api.newTab(false);
+      tabsBar.appendChild(add);
+    }
+
+    // Native SpeechSynthesis Listen-to-Article & Share controls for Desktop Parity
+    const btnListen = document.getElementById('btnListen');
+    const btnListenSpeed = document.getElementById('btnListenSpeed');
+    const btnListenStop = document.getElementById('btnListenStop');
+    const btnShareUrl = document.getElementById('btnShareUrl');
+    const SPEECH_RATES = [1.0, 1.25, 1.5, 0.85];
+    let desktopRateIdx = 0;
+    let desktopSpeechChunks = [];
+    let desktopChunkPos = 0;
+    let desktopSpeaking = false;
+    let desktopPaused = false;
+    let desktopSpeechSession = 0;
+    let lastActiveUrl = '';
+
+    function chunkDesktopText(raw, maxLen = 220) {
+      const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const sentences = clean.split(/(?<=[।.!?|;:])\s+/);
+      const out = [];
+      let cur = '';
+      for (const s of sentences) {
+        if (s.length > maxLen) {
+          if (cur) { out.push(cur); cur = ''; }
+          let rem = s;
+          while (rem.length > maxLen) {
+            let cut = rem.lastIndexOf(' ', maxLen);
+            if (cut < 30) cut = maxLen;
+            out.push(rem.slice(0, cut).trim());
+            rem = rem.slice(cut).trim();
+          }
+          if (rem) out.push(rem);
+        } else if ((cur ? cur.length + 1 : 0) + s.length <= maxLen) {
+          cur = cur ? cur + ' ' + s : s;
+        } else {
+          if (cur) out.push(cur);
+          cur = s;
+        }
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+
+    function updateListenUi() {
+      if (!desktopSpeaking) {
+        btnListen.textContent = '🔊 Listen';
+        btnListen.className = 'btn';
+        btnListenSpeed.style.display = 'none';
+        btnListenStop.style.display = 'none';
+      } else if (desktopPaused) {
+        btnListen.textContent = '▶ Resume';
+        btnListen.className = 'btn on';
+        btnListenSpeed.style.display = 'inline-block';
+        btnListenStop.style.display = 'inline-block';
+      } else {
+        btnListen.textContent = '⏸ Pause';
+        btnListen.className = 'btn on';
+        btnListenSpeed.style.display = 'inline-block';
+        btnListenStop.style.display = 'inline-block';
+      }
+      btnListenSpeed.textContent = `${SPEECH_RATES[desktopRateIdx]}x`;
+    }
+
+    function stopDesktopSpeech() {
+      desktopSpeechSession += 1;
+      desktopSpeaking = false;
+      desktopPaused = false;
+      desktopSpeechChunks = [];
+      desktopChunkPos = 0;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      updateListenUi();
+    }
+
+    function speakDesktopNext(sessionId) {
+      if (sessionId !== desktopSpeechSession || !('speechSynthesis' in window)) return;
+      if (desktopChunkPos >= desktopSpeechChunks.length) {
+        stopDesktopSpeech();
+        return;
+      }
+      const chunk = desktopSpeechChunks[desktopChunkPos++];
+      const utter = new SpeechSynthesisUtterance(chunk);
+      const hasBn = /[\u0980-\u09FF]/.test(chunk);
+      utter.lang = hasBn ? 'bn-BD' : 'en-US';
+      utter.rate = SPEECH_RATES[desktopRateIdx];
+      const voices = window.speechSynthesis.getVoices() || [];
+      const baseLang = utter.lang.split('-')[0].toLowerCase();
+      const matchVoice = voices.find((v) => v.lang.toLowerCase() === utter.lang.toLowerCase()) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith(baseLang));
+      if (matchVoice) utter.voice = matchVoice;
+      utter.onend = () => { if (sessionId === desktopSpeechSession) speakDesktopNext(sessionId); };
+      utter.onerror = (ev) => {
+        if (sessionId !== desktopSpeechSession) return;
+        if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+        if (desktopChunkPos < desktopSpeechChunks.length) speakDesktopNext(sessionId);
+        else stopDesktopSpeech();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    btnListen.onclick = async () => {
+      if (!('speechSynthesis' in window)) return;
+      if (desktopSpeaking && !desktopPaused) {
+        try { window.speechSynthesis.pause(); desktopPaused = true; updateListenUi(); } catch (_) { stopDesktopSpeech(); }
+        return;
+      }
+      if (desktopSpeaking && desktopPaused) {
+        try { window.speechSynthesis.resume(); desktopPaused = false; updateListenUi(); } catch (_) {}
+        return;
+      }
+      const data = await api.getActivePageText();
+      const fullText = [data?.title, data?.text].filter(Boolean).join('. ');
+      const chunks = chunkDesktopText(fullText);
+      if (!chunks.length) {
+        btnListen.textContent = 'No Text';
+        setTimeout(updateListenUi, 1400);
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      desktopSpeechSession += 1;
+      desktopSpeechChunks = chunks;
+      desktopChunkPos = 0;
+      desktopSpeaking = true;
+      desktopPaused = false;
+      updateListenUi();
+      speakDesktopNext(desktopSpeechSession);
+    };
+
+    btnListenSpeed.onclick = () => {
+      desktopRateIdx = (desktopRateIdx + 1) % SPEECH_RATES.length;
+      updateListenUi();
+      if (desktopSpeaking && !desktopPaused && desktopSpeechChunks.length) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        desktopChunkPos = Math.max(0, desktopChunkPos - 1);
+        desktopSpeechSession += 1;
+        speakDesktopNext(desktopSpeechSession);
+      }
+    };
+
+    btnListenStop.onclick = stopDesktopSpeech;
+
+    btnShareUrl.onclick = async () => {
+      const shareTarget = lastActiveUrl || 'https://omarvio-browser.pages.dev';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareTarget);
+        }
+        btnShareUrl.textContent = '✓ Copied';
+        setTimeout(() => { btnShareUrl.textContent = '🔗 Share'; }, 1400);
+      } catch (_) {}
+    };
+
+    // Zero-Server Desktop Live Search Suggestions + Local Recent Queries
+    const DESKTOP_RECENT_KEY = 'omarvio_desktop_recent_queries_v1';
+    const heroEngineLogo = document.getElementById('heroEngineLogo');
+    const heroSuggestBox = document.getElementById('heroSuggestBox');
+    const omniSuggestBox = document.getElementById('omniSuggestBox');
+    let latestState = null;
+
+    function syncDesktopEngineLogo() {
+      if (!heroEngineLogo) return;
+      heroEngineLogo.style.display = engineSelect.value.includes('omarvio-browser.pages.dev') ? 'block' : 'none';
+    }
+    engineSelect.addEventListener('change', syncDesktopEngineLogo);
+    syncDesktopEngineLogo();
+
+    function getRecentDesktopQueries() {
+      try {
+        const raw = localStorage.getItem(DESKTOP_RECENT_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string' && x.trim()) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveRecentDesktopQuery(q) {
+      const clean = String(q || '').trim();
+      if (!clean || /^https?:\/\//i.test(clean)) return;
+      const activeTab = latestState?.tabs?.find((t) => t.id === latestState.activeTabId);
+      if (activeTab?.isIncognito) return;
+      try {
+        const prev = getRecentDesktopQueries().filter((item) => item.toLowerCase() !== clean.toLowerCase());
+        localStorage.setItem(DESKTOP_RECENT_KEY, JSON.stringify([clean, ...prev].slice(0, 24)));
+      } catch (_) {}
+    }
+
+    function navigateWithDesktopTracking(rawText) {
+      const clean = String(rawText || '').trim();
+      if (!clean) return;
+      saveRecentDesktopQuery(clean);
+      closeAllSuggestBoxes();
+      api.navigate(clean, engineSelect.value);
+    }
+
+    function closeSuggestBox(box, expandAware) {
+      if (!box) return;
+      box.classList.remove('open');
+      box.innerHTML = '';
+      if (expandAware && latestState?.activeUrl && !policyModal.classList.contains('open') && !aiModal.classList.contains('open')) {
+        if (api.setChromeExpanded) api.setChromeExpanded(false);
+      }
+    }
+
+    function closeAllSuggestBoxes() {
+      closeSuggestBox(heroSuggestBox, false);
+      closeSuggestBox(omniSuggestBox, true);
+    }
+
+    async function loadDesktopSuggestions(query) {
+      const clean = String(query || '').trim();
+      const lower = clean.toLowerCase();
+      const recent = getRecentDesktopQueries();
+      const items = [];
+      const seen = new Set();
+
+      const addItem = (text, meta) => {
+        const k = String(text || '').toLowerCase();
+        if (!k || seen.has(k)) return;
+        seen.add(k);
+        items.push({ text, meta });
+      };
+
+      if (!clean) {
+        recent.slice(0, 4).forEach((r) => addItem(r, 'Recent'));
+        ['Bangladesh news live today', 'AI coding assistant 2026', 'Weather today', 'Omarvio Global Privacy'].forEach((t) => addItem(t, 'Trending'));
+        return items.slice(0, 7);
+      }
+
+      recent.filter((r) => r.toLowerCase().includes(lower)).slice(0, 3).forEach((r) => addItem(r, 'History'));
+
+      if (clean.length >= 2) {
+        const isBn = /[\u0980-\u09FF]/.test(clean);
+        const host = isBn ? 'bn.wikipedia.org' : 'en.wikipedia.org';
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 1600);
+          const res = await fetch(
+            `https://${host}/w/api.php?action=opensearch&search=${encodeURIComponent(clean)}&limit=6&namespace=0&format=json&origin=*`,
+            { signal: ctrl.signal }
+          );
+          clearTimeout(timer);
+          if (res.ok) {
+            const payload = await res.json();
+            const titles = Array.isArray(payload?.[1]) ? payload[1] : [];
+            titles.forEach((title) => addItem(title, isBn ? 'Smart (বাংলা)' : 'OMARVIO Smart'));
+          }
+        } catch (_) {}
+      }
+
+      if (items.length === 0 && !clean.includes('.')) {
+        addItem(`${clean} wikipedia`, 'Smart');
+        addItem(`${clean} news`, 'Smart');
+      }
+      return items.slice(0, 7);
+    }
+
+    function attachDesktopAutocomplete(inputEl, boxEl, isTopOmnibox) {
+      let debounceTimer = null;
+      let activeIndex = -1;
+      let currentItems = [];
+
+      const renderList = () => {
+        boxEl.innerHTML = '';
+        if (!currentItems.length) {
+          closeSuggestBox(boxEl, isTopOmnibox);
+          return;
+        }
+        if (isTopOmnibox && latestState?.activeUrl && api.setChromeExpanded) {
+          api.setChromeExpanded(true);
+        }
+        boxEl.classList.add('open');
+        currentItems.forEach((entry, idx) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'suggest-item' + (idx === activeIndex ? ' active' : '');
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = entry.text;
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'suggest-meta';
+          metaSpan.textContent = entry.meta;
+          row.append(labelSpan, metaSpan);
+          row.onmousedown = (ev) => {
+            ev.preventDefault();
+            inputEl.value = entry.text;
+            navigateWithDesktopTracking(entry.text);
+          };
+          boxEl.appendChild(row);
+        });
+      };
+
+      const refresh = () => {
+        clearTimeout(debounceTimer);
+        const val = inputEl.value;
+        debounceTimer = setTimeout(async () => {
+          if (document.activeElement !== inputEl) return;
+          activeIndex = -1;
+          currentItems = await loadDesktopSuggestions(val);
+          if (document.activeElement === inputEl) renderList();
+        }, val.trim().length >= 2 ? 120 : 10);
+      };
+
+      inputEl.addEventListener('focus', refresh);
+      inputEl.addEventListener('input', refresh);
+      inputEl.addEventListener('blur', () => {
+        setTimeout(() => closeSuggestBox(boxEl, isTopOmnibox), 120);
+      });
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSuggestBox(boxEl, isTopOmnibox);
+          return;
+        }
+        if (e.key === 'ArrowDown' && currentItems.length) {
+          e.preventDefault();
+          activeIndex = (activeIndex + 1) % currentItems.length;
+          inputEl.value = currentItems[activeIndex].text;
+          renderList();
+          return;
+        }
+        if (e.key === 'ArrowUp' && currentItems.length) {
+          e.preventDefault();
+          activeIndex = activeIndex <= 0 ? currentItems.length - 1 : activeIndex - 1;
+          inputEl.value = currentItems[activeIndex].text;
+          renderList();
+          return;
+        }
+        if (e.key === 'Enter') {
+          navigateWithDesktopTracking(inputEl.value);
+        }
+      });
+    }
+
+    attachDesktopAutocomplete(urlInput, omniSuggestBox, true);
+    attachDesktopAutocomplete(heroInput, heroSuggestBox, false);
+
+    document.getElementById('heroGo').onclick = () => navigateWithDesktopTracking(heroInput.value);
+    document.getElementById('btnBack').onclick = () => api.navAction('back');
+    document.getElementById('btnForward').onclick = () => api.navAction('forward');
+    document.getElementById('btnReload').onclick = () => api.navAction('reload');
+    document.getElementById('btnHome').onclick = () => { stopDesktopSpeech(); closeAllSuggestBoxes(); api.goHome(); };
+    btnShields.onclick = () => api.toggleShields();
+    btnThemeMode.onclick = () => {
+      const next = currentShellTheme === 'dark' ? 'light' : currentShellTheme === 'light' ? 'oled' : 'dark';
+      triggerShellThemeTransition(Boolean(latestState?.energySaverEnabled));
+      if (api.setThemeMode) api.setThemeMode(next);
+    };
+    btnEnergy.onclick = () => api.toggleEnergySaver();
+    document.querySelectorAll('.shortcut').forEach((card) => {
+      card.onclick = () => api.navigate(card.getAttribute('data-url'), engineSelect.value);
+    });
+
+    api.onState((s) => {
+      latestState = s;
+      lastActiveUrl = s.activeUrl || '';
+      render(s);
+    });
+    api.getState();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "brandName": "OMARVIO BROWSER",
+  "packageName": "com.omarvio.browser",
+  "webDomain": "https://omarvio-browser.pages.dev",
+  "publicReleaseRepo": "omarvio-live/omarvio.browser.apk",
+  "publicDesktopReleaseRepo": "omarvio-live/omarvio.browser.desktop",
+  "openSourceOrg": "OMARVIO-Global-Ltd",
+  "openSourceRepo": "OMARVIO-Global-Ltd/omarvio-browser-open-source",
+  "releaseAssetName": "omarvio-browser.apk",
+  "aabAssetName": "omarvio-browser.aab",
+  "version": "2.0.33",
+  "versionCode": 33,
+  "signing": {
+    "strictReleaseLock": true,
+    "keyAlias": "omarvio",
+    "sha256Fingerprint": "42:DD:22:7A:2A:34:D5:ED:FB:17:04:89:A4:4D:47:B4:E5:CA:89:4F:AD:3F:A2:59:4B:AA:0F:EE:10:03:AB:41"
+  },
+  "desktop": {
+    "appId": "com.omarvio.browser.desktop",
+    "productName": "OMARVIO BROWSER"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "omarvio-browser-desktop",
+  "version": "2.0.33",
+  "description": "OMARVIO BROWSER — Zero-Tracking, Zero-Proxy Fast Chromium Desktop Browser for Windows & Linux",
+  "homepage": "https://omarvio-browser.pages.dev",
+  "main": "main.cjs",
+  "author": {
+    "name": "OMARVIO GLOBAL LTD.",
+    "email": "omarvio.official@gmail.com",
+    "url": "https://omarvio-browser.pages.dev"
+  },
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64 --publish never",
+    "build:linux": "electron-builder --linux --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.omarvio.browser.desktop",
+    "productName": "OMARVIO BROWSER",
+    "icon": "build/icon.png",
+    "asar": true,
+    "compression": "maximum",
+    "removePackageScripts": true,
+    "electronLanguages": [
+      "en-US",
+      "bn"
+    ],
+    "artifactName": "OMARVIO-BROWSER-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "shell.html",
+      "app-ui/**",
+      "omarvio-search-logo.png",
+      "binding.json",
+      "build/icon.png",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Document",
+        "mimeType": "application/pdf"
+      },
+      {
+        "ext": "txt",
+        "name": "Plain Text Document",
+        "mimeType": "text/plain"
+      },
+      {
+        "ext": "md",
+        "name": "Markdown Document",
+        "mimeType": "text/markdown"
+      },
+      {
+        "ext": "csv",
+        "name": "CSV Spreadsheet",
+        "mimeType": "text/csv"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "maintainer": "OMARVIO GLOBAL LTD. <omarvio.official@gmail.com>",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network;WebBrowser;"
+    }
+  }
+}

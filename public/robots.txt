@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /opensearch.xml
+Allow: /manifest.json
+Allow: /assets/
+Allow: /api/download-apk?hub=1
+Disallow: /api/proxy
+Disallow: /api/proxy-download
+Disallow: /api/suggest
+
+Sitemap: https://omarvio-browser.pages.dev/sitemap.xml
