@@ -1,0 +1,6 @@
+Contact: mailto:omarvio.official@gmail.com
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en, bn
+Canonical: https://omarvio-browser.pages.dev/.well-known/security.txt
+Policy: https://omarvio-browser.pages.dev/privacy.html
+Acknowledgments: https://omarvio-browser.pages.dev/terms.html

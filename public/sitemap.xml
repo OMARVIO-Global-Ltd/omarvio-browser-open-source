@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://omarvio-browser.pages.dev/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omarvio-browser.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://omarvio-browser.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://omarvio-browser.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://omarvio-browser.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://omarvio-browser.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omarvio-browser.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://omarvio-browser.pages.dev/" />
+    <image:image>
+      <image:loc>https://omarvio-browser.pages.dev/assets/omarvio-icon-512.png</image:loc>
+      <image:title>OMARVIO BROWSER Official App Icon — Private &amp; Secure Ad-Free Browser</image:title>
+      <image:caption>Official app logo of OMARVIO BROWSER (Omar View / ওমারভিও ব্রাউজার) by OMARVIO GLOBAL LTD.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://omarvio-browser.pages.dev/assets/omarvio-og-preview.jpg</image:loc>
+      <image:title>OMARVIO BROWSER — Private &amp; Secure Browser Worldwide</image:title>
+      <image:caption>Zero-telemetry, ad-free browser for Android APK, Windows PC, Linux, and Web PWA</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://omarvio-browser.pages.dev/guide.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://omarvio-browser.pages.dev/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://omarvio-browser.pages.dev/terms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://omarvio-browser.pages.dev/llms.txt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://omarvio-browser.pages.dev/llms-full.txt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://omarvio-browser.pages.dev/opensearch.xml</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+</urlset>

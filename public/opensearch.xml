@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"
+                       xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>OMARVIO Search</ShortName>
+  <LongName>OMARVIO Ad-Free Multi-Source Private Search</LongName>
+  <Description>Smart, fast and tracker-free private web search by OMARVIO BROWSER.</Description>
+  <Tags>omarvio search privacy adfree bangla browser</Tags>
+  <Contact>omarvio.official@gmail.com</Contact>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <AdultContent>false</AdultContent>
+  <SyndicationRight>open</SyndicationRight>
+  <Image width="16" height="16" type="image/png">https://omarvio-browser.pages.dev/assets/omarvio-icon-16.png</Image>
+  <Image width="48" height="48" type="image/png">https://omarvio-browser.pages.dev/assets/omarvio-icon-48.png</Image>
+  <Image width="192" height="192" type="image/png">https://omarvio-browser.pages.dev/assets/omarvio-icon-192.png</Image>
+  <Url type="text/html" method="get" template="https://omarvio-browser.pages.dev/?smartSearch={searchTerms}" />
+  <Url type="application/x-suggestions+json" method="get" template="https://omarvio-browser.pages.dev/api/suggest?q={searchTerms}" />
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://omarvio-browser.pages.dev/opensearch.xml" />
+  <moz:SearchForm>https://omarvio-browser.pages.dev/</moz:SearchForm>
+</OpenSearchDescription>

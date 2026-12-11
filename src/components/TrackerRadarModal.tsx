@@ -1,0 +1,237 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * OMARVIO BROWSER — Live Privacy Score & Tracker Radar Modal
+ * Shows deterministic A+..F grade, real blocked request log grouped by company,
+ * real data saved, per-host Strict/Allow override, and 1-tap Site Sandbox launch.
+ */
+
+import React, { useState, useEffect } from 'react';
+import {
+  X,
+  ShieldCheck,
+  ShieldAlert,
+  Lock,
+  Unlock,
+  Box,
+  RefreshCw,
+} from 'lucide-react';
+import {
+  getTabTrackerReport,
+  mergeNativeTabTrackerReport,
+  getHostTrackerOverride,
+  setHostTrackerOverride,
+  type TabTrackerReport,
+} from '../engine/trackerRadar';
+import { OmarvioPlatformBridge } from '../engine/platformBridge';
+import { useLanguage } from '../engine/i18n';
+
+interface TrackerRadarModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  tabId: string;
+  currentUrl: string;
+  thirdPartyCookiesBlocked: boolean;
+  onOpenInSandbox: (url: string) => void;
+}
+
+export const TrackerRadarModal: React.FC<TrackerRadarModalProps> = ({
+  isOpen,
+  onClose,
+  tabId,
+  currentUrl,
+  thirdPartyCookiesBlocked,
+  onOpenInSandbox,
+}) => {
+  const { tx } = useLanguage();
+  const [report, setReport] = useState<TabTrackerReport>(() =>
+    getTabTrackerReport(tabId, currentUrl, thirdPartyCookiesBlocked)
+  );
+  const [refreshTick, setRefreshTick] = useState(0);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    const syncReport = async () => {
+      const nativeReport = await OmarvioPlatformBridge.getTabTrackerReport(tabId);
+      if (nativeReport) {
+        mergeNativeTabTrackerReport(tabId, nativeReport);
+      }
+      if (active) {
+        setReport(getTabTrackerReport(tabId, currentUrl, thirdPartyCookiesBlocked));
+      }
+    };
+    void syncReport();
+    return () => {
+      active = false;
+    };
+  }, [isOpen, tabId, currentUrl, thirdPartyCookiesBlocked, refreshTick]);
+
+  if (!isOpen) return null;
+
+  const kbSaved = (report.totalBytesSaved / 1024).toFixed(1);
+  const gradeTone =
+    report.grade === 'A+' || report.grade === 'A'
+      ? 'from-emerald-500 to-teal-600 text-white'
+      : report.grade === 'B'
+      ? 'from-cyan-500 to-blue-600 text-white'
+      : report.grade === 'C'
+      ? 'from-amber-500 to-orange-600 text-white'
+      : 'from-rose-600 to-red-700 text-white';
+
+  const handleToggleHostOverride = (host: string) => {
+    const cur = getHostTrackerOverride(host);
+    const next = cur === 'allow' ? 'strict' : 'allow';
+    setHostTrackerOverride(host, next);
+    setRefreshTick((t) => t + 1);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md bg-white dark:bg-[#111728] [.omarvio-oled_&]:bg-black border border-slate-200 dark:border-slate-700/80 [.omarvio-oled_&]:border-neutral-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-scaleUp text-slate-900 dark:text-slate-100"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-5 py-4 bg-slate-50 dark:bg-slate-900 [.omarvio-oled_&]:bg-neutral-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                {tx('Tracker Radar & Privacy Score', 'ট্র্যাকার রাডার ও প্রাইভেসি স্কোর')}
+              </h2>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[230px]">
+                {report.pageHost}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setRefreshTick((t) => t + 1)}
+              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer"
+              title={tx('Refresh Live Report', 'লাইভ রিপোর্ট রিফ্রেশ করুন')}
+            >
+              <RefreshCw className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="p-4 space-y-4 overflow-y-auto scrollbar-none">
+          {/* Live Grade Card */}
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 [.omarvio-oled_&]:bg-neutral-950 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+            <div
+              className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${gradeTone} flex flex-col items-center justify-center shadow-lg shrink-0`}
+            >
+              <span className="text-2xl font-black leading-none">{report.grade}</span>
+              <span className="text-[10px] opacity-85 font-mono">{report.score}/100</span>
+            </div>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                {report.isHttps ? (
+                  <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                ) : (
+                  <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                )}
+                <span>
+                  {report.isHttps
+                    ? tx('Encrypted HTTPS Connection', 'এনক্রিপ্টেড HTTPS সংযোগ')
+                    : tx('Unencrypted HTTP Warning', 'অনিরাপদ HTTP সতর্কতা')}
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                {tx(
+                  `${report.blockedCount} real tracker/ad calls stopped · ${kbSaved} KB saved`,
+                  `${report.blockedCount}টি বাস্তব ট্র্যাকার/বিজ্ঞাপন ব্লক · ${kbSaved} KB সাশ্রয়`
+                )}
+              </p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                {report.thirdPartyCookieBlocked
+                  ? tx('3rd-Party Cookies: Blocked', 'থার্ড-পার্টি কুকি: ব্লকড')
+                  : tx('3rd-Party Cookies: Allowed', 'থার্ড-পার্টি কুকি: অনুমোদিত')}
+              </p>
+            </div>
+          </div>
+
+          {/* Launch current site inside Isolated Sandbox */}
+          {currentUrl && !currentUrl.startsWith('search:') && currentUrl !== 'about:blank' && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenInSandbox(currentUrl);
+              }}
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-violet-50 dark:bg-violet-600/20 hover:bg-violet-100 dark:hover:bg-violet-600/30 border border-violet-200 dark:border-violet-500/40 text-violet-800 dark:text-violet-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Box className="w-4 h-4 text-violet-600 dark:text-violet-300 shrink-0" />
+              <span>{tx('Open Site in Strict Sandbox (Zero Persistent State)', 'সাইট স্যান্ডবক্সে খুলুন (কোনো ডেটা সেভ হবে না)')}</span>
+            </button>
+          )}
+
+          {/* Corporate Attribution List */}
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              {tx('Blocked Trackers by Company (This Tab)', 'কোম্পানি অনুযায়ী ব্লককৃত ট্র্যাকার')}
+            </p>
+            {report.byCompany.length === 0 ? (
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 [.omarvio-oled_&]:bg-neutral-950 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-600 dark:text-slate-400">
+                {tx(
+                  'No external trackers recorded on this tab yet. Real requests blocked on sites appear here live.',
+                  'এই ট্যাবে এখনো কোনো বহিরাগত ট্র্যাকার শনাক্ত হয়নি। কোনো ওয়েবসাইটে ট্র্যাকার ধরা পড়লে এখানে সরাসরি দেখতে পাবেন।'
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {report.byCompany.map((comp) => {
+                  const sampleRecord = report.records.find((r) => r.company === comp.company);
+                  const host = sampleRecord?.host || comp.company;
+                  const override = getHostTrackerOverride(host);
+                  return (
+                    <div
+                      key={comp.company}
+                      className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 [.omarvio-oled_&]:bg-neutral-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{comp.company}</span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-50 dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 font-semibold border border-cyan-200 dark:border-transparent">
+                            {comp.category}
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          {host} · {comp.count}x · {(comp.bytesSaved / 1024).toFixed(1)} KB
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleHostOverride(host)}
+                        className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 shrink-0 cursor-pointer ${
+                          override === 'allow'
+                            ? 'bg-amber-50 dark:bg-amber-600/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40'
+                            : 'bg-emerald-50 dark:bg-emerald-600/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40'
+                        }`}
+                      >
+                        {override === 'allow' ? <Unlock className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
+                        <span>{override === 'allow' ? tx('Allowed', 'অনুমোদিত') : tx('Strict', 'কঠোর ব্লক')}</span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

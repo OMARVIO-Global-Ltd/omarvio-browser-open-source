@@ -1,0 +1,19 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * SYNCED BY scripts/sync-binding.mjs from /omarvio.binding.json.
+ * Update /omarvio.binding.json and run `npm run build` to update all platforms cleanly.
+ */
+
+export const OMARVIO_APP_VERSION = "2.0.35";
+export const OMARVIO_VERSION_CODE = 35;
+export const OMARVIO_DESKTOP_VERSION = "2.0.35";
+export const OMARVIO_PACKAGE_NAME = "com.omarvio.browser";
+export const OMARVIO_WEB_DOMAIN = "https://omarvio-browser.pages.dev";
+export const OMARVIO_PUBLIC_APK_REPO = "omarvio-live/omarvio.browser.apk";
+export const OMARVIO_PUBLIC_DESKTOP_REPO = "omarvio-live/omarvio.browser.desktop";
+export const OMARVIO_OPENSOURCE_REPO = "OMARVIO-Global-Ltd/omarvio-browser-open-source";
+export const OMARVIO_PUBLIC_APK_URL = "https://github.com/omarvio-live/omarvio.browser.apk/releases/latest/download/omarvio-browser.apk";
+export const OMARVIO_APK_RELEASE_JSON_URL = "https://raw.githubusercontent.com/omarvio-live/omarvio.browser.apk/main/public/apk-release.json";
+export const OMARVIO_FILTER_LISTS_JSON_URL = "https://raw.githubusercontent.com/omarvio-live/omarvio.browser.apk/main/public/filter-lists.json";

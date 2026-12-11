@@ -1,0 +1,10 @@
+{
+  "version": "2.0.35",
+  "versionCode": 35,
+  "desktopSemver": "2.0.35",
+  "packageName": "com.omarvio.browser",
+  "webDomain": "https://omarvio-browser.pages.dev",
+  "publicReleaseRepo": "omarvio-live/omarvio.browser.apk",
+  "publicDesktopReleaseRepo": "omarvio-live/omarvio.browser.desktop",
+  "openSourceRepo": "OMARVIO-Global-Ltd/omarvio-browser-open-source"
+}

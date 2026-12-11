@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    min-width: 320px;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  input:not([type="range"]),
+  textarea,
+  select,
+  [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+    touch-action: manipulation;
+  }
+
+  input[type="range"] {
+    touch-action: pan-y;
+  }
+
+  button,
+  a,
+  summary,
+  details,
+  label,
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  [tabindex]:not([tabindex="-1"]),
+  .cursor-pointer {
+    touch-action: manipulation;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #060913;
+    color: #e2e8f0;
+  }
+
+  html.omarvio-oled,
+  html.omarvio-oled body {
+    background-color: #000000;
+    color: #f1f5f9;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  #root {
+    height: 100dvh;
+    width: 100vw;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: manipulation;
+    background-color: #f8fafc;
+  }
+
+  html.dark #root {
+    background-color: #060913;
+  }
+
+  html.omarvio-oled #root {
+    background-color: #000000;
+  }
+}
+
+/* Custom scrollbar for modern browser feel */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.safe-top {
+  padding-top: max(var(--sat), 0.5rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(var(--sab), 0.5rem);
+}
+
+/* Energy Saver Mode: reduces non-essential UI animations, infinite loops, and GPU backdrop blurs */
+html.omarvio-energy-saver *,
+html.omarvio-energy-saver *::before,
+html.omarvio-energy-saver *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.05s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Smooth cross-fade animation when toggling Light / Dark / OLED Dark modes */
+html.omarvio-theme-transitioning:not(.omarvio-energy-saver),
+html.omarvio-theme-transitioning:not(.omarvio-energy-saver) body,
+html.omarvio-theme-transitioning:not(.omarvio-energy-saver) #root,
+html.omarvio-theme-transitioning:not(.omarvio-energy-saver) #root *,
+html.omarvio-theme-transitioning:not(.omarvio-energy-saver) #root *::before,
+html.omarvio-theme-transitioning:not(.omarvio-energy-saver) #root *::after {
+  transition-property: background-color, color, border-color, outline-color, fill, stroke, box-shadow !important;
+  transition-duration: 280ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.omarvio-theme-transitioning,
+  html.omarvio-theme-transitioning body,
+  html.omarvio-theme-transitioning #root,
+  html.omarvio-theme-transitioning #root *,
+  html.omarvio-theme-transitioning #root *::before,
+  html.omarvio-theme-transitioning #root *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.omarvio-energy-saver .backdrop-blur-md,
+html.omarvio-energy-saver .backdrop-blur-sm,
+html.omarvio-energy-saver .backdrop-blur-xs {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Shared compact phone layout: keep the browser home readable at narrow widths. */
+@media (max-width: 480px) {
+  #root header {
+    padding-left: max(0.5rem, var(--sal));
+    padding-right: max(0.5rem, var(--sar));
+  }
+
+  #root header > div,
+  #root header .flex {
+    min-width: 0;
+  }
+
+  #root header h1,
+  #root header span {
+    min-width: 0;
+  }
+
+  /* Shortcut names wrap instead of being clipped to a short fixed label width. */
+  #root .grid.grid-cols-4 > div > span {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 2.5em;
+    padding-inline: 2px;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  /* Respect display cutouts while preserving the same shared website UI. */
+  #root main,
+  #root > div {
+    padding-left: max(0px, var(--sal));
+    padding-right: max(0px, var(--sar));
+  }
+}
+
+@media (max-width: 360px) {
+  #root .grid.grid-cols-4 {
+    column-gap: 0.25rem;
+  }
+
+  #root .grid.grid-cols-4 > div > button {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+
+  #root .grid.grid-cols-4 > div > button > div {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
