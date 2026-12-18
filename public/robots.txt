@@ -1,0 +1,360 @@
+# OMARVIO BROWSER — Global Search Engine & AI Discovery Policy
+# Explicitly blocks bad bots, tracking networks, ad crawlers, and bulk vulnerability scanners,
+# while welcoming all legitimate global Search Engines, AI Search engines, and Social Link Previews.
+
+# ── Block Third-Party Ad Networks, Telemetry Trackers & Malicious Scrapers ───
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: CriteoBot
+Disallow: /
+
+User-agent: AdMantX
+Disallow: /
+
+User-agent: IAS_crawler
+Disallow: /
+
+User-agent: DoubleVerify
+Disallow: /
+
+User-agent: GrapeshotCrawler
+Disallow: /
+
+User-agent: Taboola
+Disallow: /
+
+User-agent: Outbrain
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: RocketReach
+Disallow: /
+
+User-agent: Barkrowler
+Disallow: /
+
+User-agent: Seekport
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+# ── Google Search, News, Images & AI Crawlers ───────────────────────────────
+User-agent: Googlebot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /manifest.json
+Allow: /opensearch.xml
+Allow: /sitemap.xml
+Allow: /assets/
+Allow: /.well-known/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Googlebot-Mobile
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: Google-InspectionTool
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: Storebot-Google
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+# ── Microsoft Bing, Edge & Copilot Search ───────────────────────────────────
+User-agent: bingbot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /sitemap.xml
+Allow: /opensearch.xml
+Allow: /assets/
+Disallow: /api/
+
+User-agent: msnbot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: BingPreview
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+# ── Mozilla / Firefox / DuckDuckGo / Yahoo / Brave / Qwant / Global Search ──
+User-agent: DuckDuckBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: Slurp
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: Qwantify
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: MojeekBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: Baiduspider
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /sitemap.xml
+Disallow: /api/
+
+User-agent: Sogou web spider
+Allow: /
+Allow: /guide.html
+Disallow: /api/
+
+User-agent: 360Spider
+Allow: /
+Allow: /guide.html
+Disallow: /api/
+
+User-agent: YandexBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /sitemap.xml
+Disallow: /api/
+
+User-agent: Yeti
+Allow: /
+Allow: /guide.html
+Disallow: /api/
+
+User-agent: SeznamBot
+Allow: /
+Allow: /guide.html
+Disallow: /api/
+
+User-agent: PetalBot
+Allow: /
+Allow: /guide.html
+Disallow: /api/
+
+# ── AI Search Engines (ChatGPT, Claude, Perplexity, Apple, Meta, Mistral) ───
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: Anthropic-AI
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+
+User-agent: MistralAI-User
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: YouBot
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+
+# ── Social Link Preview Cards (Facebook, LinkedIn, WhatsApp, X, Telegram) ───
+User-agent: facebookexternalhit
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Twitterbot
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+User-agent: LinkedInBot
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+User-agent: WhatsApp
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+User-agent: TelegramBot
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+# ── Default Policy for All Standard Search & Browser Indexers ───────────────
+User-agent: *
+Allow: /
+Allow: /guide.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /manifest.json
+Allow: /opensearch.xml
+Allow: /sitemap.xml
+Allow: /assets/
+Allow: /.well-known/
+Disallow: /api/
+
+Sitemap: https://omarvio-browser.pages.dev/sitemap.xml
+Sitemap: https://omarvio-app.pages.dev/sitemap.xml
+Sitemap: https://omarvio-global-ltd.pages.dev/sitemap.xml
