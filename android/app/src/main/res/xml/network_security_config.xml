@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow user-approved HTTP fallback after HTTPS-Only warning interstitial;
+         unapproved HTTP traffic is intercepted and upgraded by AdBlockEngine/OmarVioWebViewClient. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
