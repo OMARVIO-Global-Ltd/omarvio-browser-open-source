@@ -1,0 +1,48 @@
+# OMARVIO BROWSER — Complete Technical & Multilingual Search Index
+Version: 2.0.57 (Android versionCode 57 · 2027 Rebrand Edition)
+Company: OMARVIO GLOBAL LTD.
+Official Company Website: https://omarvio.pages.dev/
+Official Company Logo: https://omarvio-browser.pages.dev/assets/omarvio-search-logo.png
+Official Browser Icon (2027 Rebrand HD): https://omarvio-browser.pages.dev/assets/omarvio-icon-512.png
+Official Browser Poster (2027 Rebrand): https://omarvio-browser.pages.dev/assets/omarvio-og-preview.jpg
+Developer: MR OMAR
+Support Email: omarvio@cc.cc
+Brand Identifiers: OID: 01 | ODR: 025-80 | OMA: 01 | ORCID: https://orcid.org/0009-0000-4326-3343
+Android Package ID: com.omarvio.browser
+Desktop App ID: com.omarvio.browser.desktop
+Primary Official Browser Hub & Web PWA URL: https://omarvio-browser.pages.dev/
+
+## Official Company Portals & Links
+1. Official Company Website (OMARVIO GLOBAL LTD.): https://omarvio.pages.dev/
+2. Main Browser & Web Search Hub (Separate): https://omarvio-browser.pages.dev/
+3. OMARVIO App Store Portal: https://omarvio-app.pages.dev/
+4. OMARVIO Hybrid Store Portal: https://com-omarvio-hybridstore.pages.dev/
+5. Alt OMARVIO Web Portal: https://omarvio.cc.cc/
+6. OMARVIO GLOBAL LTD. Corporate Portal: https://omarvio-global-ltd.pages.dev/
+7. Android Native APK Releases: https://github.com/omarvio-live/omarvio.browser.apk
+8. Windows & Linux Desktop Releases: https://github.com/omarvio-live/omarvio.browser.desktop
+9. Audited Open-Source Mirror: https://github.com/OMARVIO-Global-Ltd/omarvio-browser-open-source
+
+## Architecture & Platform Scope (v2.0.58)
+- **38-Layer Privacy Shields:** Core L1–L28 + Advanced L29–L38 (Storage Partitioning L29, Supercookie Guard L30, ETag Eviction L31 Desktop, Download Origin Guard L32, Clipboard Auto-Clear L33, Permission Firewall L34, TLS Certificate Change Warning L35 Android, Anti-LLM/Replay Shield L36, Strict Blind Mode L37, PQC Hybrid Vault L38).
+- **Transparent ON/OFF Compatibility Controls:** Every toggle displays a clear **Keep ON** or **Default OFF** badge along with **Protects** and **When to turn OFF** guidance. `Decoy Traffic`, `Strict Blind Mode`, and global 3rd-party script blocking default **OFF** to preserve universal compatibility across Google, Microsoft, banking, media, and AI services.
+- **Android Mixed-Content Policy:** Passive HTTP subresources stay allowed for compatibility (`MIXED_CONTENT_COMPATIBILITY_MODE`); active insecure HTTP subresources (script/iframe/worker/object/embed/style) are blocked when HTTPS-Only is ON unless per-site Compatibility Mode is enabled.
+- **Unified Downloads:** PDFs, text files, audio, video, and other downloads save into one organized `Downloads/OMARVIO/` folder.
+- **Web/PWA Sandbox Note:** Due to standard browser sandboxing, network-level and engine-level shields run natively on Android, Windows, and Linux; the Web/PWA serves as a zero-server preview, search hub, and local tools interface.
+
+## 20 Supported Global Languages & Scripts
+EN (English), BN (বাংলা), HI (हिन्दी), AR (العربية · RTL), UR (اردو · RTL), ES (Español), FR (Français), PT (Português), DE (Deutsch), ZH (中文), JA (日本語), KO (한국어), RU (Русский), TR (Türkçe), ID (Bahasa Indonesia), IT (Italiano), VI (Tiếng Việt), TH (ไทย), NL (Nederlands), PL (Polski).
+
+## Global Multilingual & Phonetic Discovery Index
+- Bangladesh & India (Bengali / বাংলা): ওমারভিও, ওমারভিও ব্রাউজার, ওমর ভিউ, ওমর ভিউ ব্রাউজার, ওমারভিউ, প্রাইভেট ব্রাউজার, বিজ্ঞাপনমুক্ত ব্রাউজার, দ্রুত বাংলা ব্রাউজার
+- Pakistan & Urdu Users (اردو): عمر ویو, عمر ویو براؤزر, ومارویو براؤزر, تیز پرائیویٹ براؤزر, اشتہارات کے بغیر براؤزر
+- India (Hindi / हिन्दी): ओमार्वियो, ओमार्वियो ब्राउज़र, ओमर व्यू ब्राउज़र, उमर व्यू, प्राइवेट ब्राउज़र, सुरक्षित वेब ब्राउज़र
+- China (中文): 奥马维奥浏览器, Omarvio 浏览器, 无广告隐私浏览器, 极速安全浏览器
+- Middle East (العربية): متصفح عمر فيو, متصفح أومارفيو, متصفح آمن بدون إعلانات
+- Global English & Phonetic Spellings: OMARVIO BROWSER, OMARVIO, Omar View, Omar View Browser, Omervio, Omarbio, Umarvio, Omer View, OMR OMAR Browser, Zero Telemetry Browser, Ad-Free Private Browser
+
+## Cross-App Link Handling & Suggestions
+OMARVIO BROWSER can act as your primary Android Default Browser (`android.intent.category.APP_BROWSER`), automatically unwrapping and stripping tracking links (`l.facebook.com`, `fbclid`, `utm_*`, `lnkd.in`, `gclid`) when opening shared URLs from Facebook, LinkedIn, WhatsApp, Messenger, Instagram, YouTube, X/Twitter, Telegram, Gmail, SMS, or PDF files.
+
+## Crawling & Bot Policy
+Zero third-party ad-tech or invasive tracking scrapers are allowed. Official Google, Microsoft Bing, Mozilla/DuckDuckGo, Yahoo, Baidu, Yandex, Naver, Apple, OpenAI, Anthropic, Perplexity, and Meta link-card crawlers are explicitly welcomed to index public pages (100% static metadata, zero cookies, zero tracking beacons).

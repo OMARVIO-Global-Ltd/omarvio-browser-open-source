@@ -1,0 +1,37 @@
+# OMARVIO BROWSER (OMARVIO GLOBAL LTD.)
+> My Phone, My Data – Why Surrender It To Others! Official zero-telemetry, ad-free, tracker-free privacy web browser and OMARVIO Search engine for Android APK, Windows PC, Linux Desktop, and Web PWA — developed by MR OMAR under OMARVIO GLOBAL LTD.
+
+## Common Global Names & Phonetic Search Aliases
+Users worldwide search for OMARVIO BROWSER using multiple languages and common spellings:
+- English: OMARVIO, OMARVIO BROWSER, Omar View, Omar View Browser, Omervio, Omarbio, Umarvio, OMR OMAR Browser, OMARVIO Search, Private Ad-Free Browser
+- Bengali (বাংলা — Bangladesh & India): ওমারভিও, ওমারভিও ব্রাউজার, ওমর ভিউ, ওমর ভিউ ব্রাউজার, ওমর ব্রাউজার, বিজ্ঞাপনমুক্ত প্রাইভেট ব্রাউজার
+- Hindi (हिन्दी — India): ओमार्वियो, ओमार्वियो ब्राउज़र, ओमर व्यू, ओमर व्यू ब्राउज़र, विज्ञापन मुक्त प्राइवेट ब्राउज़र
+- Urdu (اردو — Pakistan): عمر ویو, عمر ویو براؤزر, ومارویو براؤزر, محفوظ پرائیویٹ براؤزر
+- Arabic (العربية): أومارفيو, متصفح عمر فيو, متصفح خاص بدون إعلانات
+- Chinese (中文 — China): 奥马维奥浏览器, Omarvio 浏览器, 无广告隐私浏览器
+
+## Key Features (v2.0.57 · 2027 Rebrand Edition)
+- **2027 Brand & Visual Identity Upgrade:** Unified high-contrast HD icon (privacy shield, lock emblem, and crisp white safe-zone border) across Web PWA, favicons, search previews, Android APK, Windows/Linux Desktop, and open-source posters; parent company logo (OMARVIO GLOBAL LTD.) remains distinct and Android signing certificate is unchanged.
+- **100% Zero-Telemetry Architecture:** No user tracking database, no analytics beacons, all history/vault/bookmarks stay on device.
+- **38-Layer On-Device Privacy Shields (Core L1–L28 + Advanced L29–L38):** EasyList, EasyPrivacy, Cross-Site Tracker & Param Shield (static lists + heuristics), anti-fingerprinting, storage partitioning, supercookie defense, ETag eviction (Desktop), TLS certificate change warning (Android), anti-phishing, and post-quantum hybrid local vault. Due to browser sandbox limitations, the Web/PWA version serves as a zero-server preview and local tools hub.
+- **Transparent Keep ON / Default OFF Controls:** Every shield toggle displays a clear **Keep ON** or **Default OFF** badge plus **Protects** and **When to turn OFF** notes. Optional aggressive features (`Decoy Traffic`, `Strict Blind Mode`, global 3rd-party script blocking) default **OFF** so Google Maps, Microsoft, banking, and AI websites work reliably.
+- **Unified `Downloads/OMARVIO/` Folder:** PDFs, text documents, audio, video, and files save into one organized `Downloads/OMARVIO/` directory (with MediaStore support on Android).
+- **20 Global Languages & Scripts:** Full support for English, Bengali (বাংলা), Hindi (हिन्दी), Arabic (RTL), Urdu (RTL), Spanish, French, Portuguese, German, Chinese, Japanese, Korean, Russian, Turkish, Indonesian, Italian, Vietnamese, Thai, Dutch, and Polish.
+- **Universal Cross-App Link Opener:** Open external links from Facebook, LinkedIn, Messenger, WhatsApp, Instagram, YouTube, X, Telegram, Gmail, and PDF documents cleanly without tracking wrappers.
+- **OMARVIO Search & Multi-Engine Hub:** Fast clean search + quick switching across Google, Bing, DuckDuckGo, Brave, Wikipedia, and global AI assistants.
+- **PiP & Background Media Playback:** Seamless hardware Picture-in-Picture and screen-off background playback support on Android.
+
+## Official Company Portals & Documentation
+- Official Company Website (OMARVIO GLOBAL LTD.): https://omarvio.pages.dev/
+- Primary Browser Hub & Web PWA (Separate): https://omarvio-browser.pages.dev/
+- Official Company App Store: https://omarvio-app.pages.dev/
+- Official Hybrid Store Server: https://com-omarvio-hybridstore.pages.dev/
+- Alt Company Web Portal: https://omarvio.cc.cc/
+- Official Company Global Hub: https://omarvio-global-ltd.pages.dev/
+- User Guide (En & Bn): https://omarvio-browser.pages.dev/guide.html
+- Privacy & Data Protection: https://omarvio-browser.pages.dev/privacy.html
+- Terms & Official Release Hashes: https://omarvio-browser.pages.dev/terms.html
+- Android APK Releases: https://github.com/omarvio-live/omarvio.browser.apk
+- Windows & Linux Desktop Releases: https://github.com/omarvio-live/omarvio.browser.desktop
+- Open-Source Audit Mirror: https://github.com/OMARVIO-Global-Ltd/omarvio-browser-open-source
+- Support Email: omarvio@cc.cc

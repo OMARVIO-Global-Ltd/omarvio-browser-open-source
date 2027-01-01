@@ -1,0 +1,45 @@
+OMARVIO BROWSER
+Copyright (c) 2026 OMARVIO GLOBAL LTD. (Developer: MR OMAR · OID: 01 · ODR: 025-80 · OMA: 01)
+
+This product includes software and open-audit client modules developed by OMARVIO GLOBAL LTD.
+Official Homepage: https://omarvio-browser.pages.dev
+Official Open-Source Audit Mirror: https://github.com/OMARVIO-Global-Ltd/omarvio-browser-open-source
+
+Under Section 6 of the Apache License, Version 2.0, the trademarks "OMARVIO", "OMARVIO BROWSER",
+"OMARVIO App Store", official artwork/icons/banners, official domains, and package identifiers
+("com.omarvio.browser", "com.omarvio.browser.desktop") remain the exclusive property of
+OMARVIO GLOBAL LTD. See LICENSE for full terms.
+
+================================================================================
+THIRD-PARTY OPEN-SOURCE NOTICES & PERMISSIVE ATTRIBUTIONS
+================================================================================
+
+OMARVIO BROWSER builds strictly upon permissive open-source software and community
+filter standards (MIT, ISC, BSD-2-Clause, Apache-2.0). No copyleft (GPL/AGPL)
+libraries are bundled or linked.
+
+1. Web & Build Dependencies:
+   - React & React DOM (MIT License) — Meta Platforms, Inc.
+   - Vite & @vitejs/plugin-react (MIT License) — Evan You & Vite Contributors
+   - Tailwind CSS & @tailwindcss/vite (MIT License) — Tailwind Labs, Inc.
+   - Lucide Icons / lucide-react (ISC License) — Lucide Contributors
+   - Motion (MIT License) — Framer B.V.
+   - jsQR (Apache-2.0 License) — Cosmo Wolfe
+   - node-qrcode (MIT License) — Ryan Day
+   - Tesseract.js (Apache-2.0 License) — Naptha / Tesseract.js Contributors
+   - dotenv (BSD-2-Clause License) — Scott Motte
+   - TypeScript (Apache-2.0 License) — Microsoft Corporation
+   - esbuild & Autoprefixer (MIT License)
+
+2. Windows & Linux Desktop Runtime:
+   - Electron (MIT License) — OpenJS Foundation & Contributors
+   - Electron Builder (MIT License) — electron-userland Contributors
+
+3. Android Native Runtime:
+   - AndroidX Core, Lifecycle, Activity Compose, WebKit, CameraX (Apache-2.0 License) — Android Open Source Project
+   - Jetpack Compose Material3 (Apache-2.0 License) — Android Open Source Project
+   - Kotlin Coroutines (Apache-2.0 License) — JetBrains s.r.o.
+   - ML Kit Barcode Scanning & Text Recognition (Android SDK / Apache-2.0 client bindings) — Google LLC
+
+4. Privacy Filter Syntax & Heuristic Inspirations:
+   - Built-in rule patterns and compatibility heuristics draw inspiration from public web privacy conventions (EasyList, EasyPrivacy, Peter Lowe's List, Privacy Badger heuristics) implemented cleanly inside OMARVIO's original Apache-2.0 filtering modules (src/engine/adblocker.ts, src/engine/trackerRadar.ts, android/app/src/main/java/com/omarvio/browser/AdBlockEngine.kt, desktop/main.cjs).
